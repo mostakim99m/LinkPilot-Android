@@ -33,6 +33,7 @@ object Browsers {
     private const val MAX_RECENT = 30
     const val OPT_CLEAN = "clean_links"
     const val OPT_APPS = "show_apps"
+    const val OPT_GRID = "grid"
     private const val ALWAYS = "always_pkg"
 
     private fun prefs(c: Context) = c.getSharedPreferences("linkpilot", Context.MODE_PRIVATE)
@@ -47,7 +48,8 @@ object Browsers {
         else @Suppress("DEPRECATION") pm.queryIntentActivities(i, PackageManager.MATCH_ALL)
 
     // ------------------------------------------------------------------ options
-    fun option(c: Context, key: String): Boolean = prefs(c).getBoolean(key, true)
+    /** Options are on by default, except the grid layout. */
+    fun option(c: Context, key: String): Boolean = prefs(c).getBoolean(key, key != OPT_GRID)
     fun setOption(c: Context, key: String, on: Boolean) = prefs(c).edit().putBoolean(key, on).apply()
 
     /** The browser that opens every link without asking; null = ask (the default). */

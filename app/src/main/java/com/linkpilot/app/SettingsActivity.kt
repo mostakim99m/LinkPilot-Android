@@ -49,6 +49,8 @@ class SettingsActivity : Page() {
         opts.addView(optionRow("Remove tracking from links", "utm_source, fbclid, gclid and similar", Browsers.OPT_CLEAN))
         opts.addView(divider(dp(14)))
         opts.addView(optionRow("Show apps for the link", "e.g. YouTube or Play Store, next to the browsers", Browsers.OPT_APPS))
+        opts.addView(divider(dp(14)))
+        opts.addView(optionRow("Grid layout", "Show the picker's browsers as icons, four in a row", Browsers.OPT_GRID))
         page.addView(opts, cardParams())
 
         page.addView(section("Site rules", "Links to these sites open straight away, without asking. " +

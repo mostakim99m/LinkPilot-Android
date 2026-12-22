@@ -170,7 +170,20 @@ class PickActivity : Activity() {
                 setPadding(dp(12), dp(12), dp(12), dp(20))
             })
         }
-        browsers.forEachIndexed { i, b -> list.addView(row(b, i == 0 && recent.firstOrNull() == b.pkg, onSurface, accent)) }
+        val grid = Browsers.option(this, Browsers.OPT_GRID)
+        if (grid) {
+            // icons in rows of four
+            browsers.chunked(GRID_COLUMNS).forEachIndexed { r, chunk ->
+                val line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; weightSum = GRID_COLUMNS.toFloat() }
+                chunk.forEachIndexed { k, b ->
+                    val last = r == 0 && k == 0 && recent.firstOrNull() == b.pkg
+                    line.addView(cell(b, last, onSurface, accent), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                }
+                list.addView(line, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(4) })
+            }
+        } else {
+            browsers.forEachIndexed { i, b -> list.addView(row(b, i == 0 && recent.firstOrNull() == b.pkg, onSurface, accent)) }
+        }
         val scroll = object : ScrollView(this) {
             override fun onMeasure(w: Int, h: Int) {
                 val cap = (resources.displayMetrics.heightPixels * 0.6f).toInt()
@@ -217,6 +230,36 @@ class PickActivity : Activity() {
         r.addView(t, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         r.layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(4) }
         return r
+    }
+
+    /** Grid cell: icon over a short name; the last used one is tinted. */
+    private fun cell(b: Browser, last: Boolean, onSurface: Int, accent: Int): View {
+        val c = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(4), dp(12), dp(4), dp(10))
+            val bg = if (last) Ui.round(col(R.color.accent_container), dpf(20f)) else null
+            background = ripple(bg, dpf(20f))
+            contentDescription = if (last) "${b.label}, last used" else b.label
+            setOnClickListener { open(b) }
+            setOnLongClickListener { more(this, b); true }
+        }
+        val icon = ImageView(this)
+        iconViews.add(icon)
+        c.addView(icon, LinearLayout.LayoutParams(dp(48), dp(48)))
+        c.addView(text(12.5f, if (last) col(R.color.on_accent_container) else onSurface, last).apply {
+            text = b.label
+            gravity = Gravity.CENTER
+            maxLines = 2
+            ellipsize = TextUtils.TruncateAt.END
+            setPadding(0, dp(8), 0, 0)
+        }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        if (b.isApp || last) c.addView(text(11f, if (last) accent else col(R.color.muted)).apply {
+            text = if (last) "Last used" else "App"
+            gravity = Gravity.CENTER
+            setPadding(0, dp(2), 0, 0)
+        }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        return c
     }
 
     /** Icons are the slow part of the package manager, so they load off the main thread. */
@@ -326,4 +369,6 @@ class PickActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() = dismiss()
+
+    private companion object { const val GRID_COLUMNS = 4 }
 }
