@@ -73,6 +73,7 @@ object Ui {
 
     /** Draw behind the system bars and give the bars icons that suit the theme. */
     fun Activity.edgeToEdge(lightBars: Boolean) {
+        val decor = window.decorView // creates the decor; the insets controller needs it
         window.statusBarColor = 0
         window.navigationBarColor = 0
         if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
@@ -88,7 +89,7 @@ object Ui {
             @Suppress("DEPRECATION")
             if (lightBars) f = f or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
             @Suppress("DEPRECATION")
-            window.decorView.systemUiVisibility = f
+            decor.systemUiVisibility = f
         }
     }
 
