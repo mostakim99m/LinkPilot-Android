@@ -1,6 +1,7 @@
 package com.linkpilot.app
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.role.RoleManager
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -35,6 +36,7 @@ class MainActivity : Activity() {
     private lateinit var statusBox: LinearLayout
     private lateinit var browserBox: LinearLayout
     private lateinit var ruleBox: LinearLayout
+    private lateinit var alwaysRow: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,6 +72,9 @@ class MainActivity : Activity() {
 
         page.addView(section("Options", null))
         val opts = card().apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
+        alwaysRow = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        opts.addView(alwaysRow)
+        opts.addView(divider(dp(14)))
         opts.addView(optionRow("Remove tracking from links", "utm_source, fbclid, gclid and similar", Browsers.OPT_CLEAN))
         opts.addView(divider(dp(14)))
         opts.addView(optionRow("Show apps for the link", "e.g. YouTube or Play Store, next to the browsers", Browsers.OPT_APPS))
@@ -113,6 +118,53 @@ class MainActivity : Activity() {
         fillStatus()
         fillBrowsers()
         fillRules()
+        fillAlways()
+    }
+
+    /** "Always open in one browser": off by default; the picker is skipped while it is on. */
+    private fun fillAlways() {
+        alwaysRow.removeAllViews()
+        val pm = packageManager
+        val pkg = Browsers.always(this)
+        val name = pkg?.let { p -> try { pm.getApplicationLabel(pm.getApplicationInfo(p, 0)).toString() } catch (_: Exception) { null } }
+        val sw = switchView(pkg != null)
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(64)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            background = ripple(null, dpf(18f))
+            setOnClickListener { chooseAlways() }
+        }
+        val t = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, 0, dp(10), 0) }
+        t.addView(text(16f, col(R.color.on_surface), true).apply { text = "Always open in one browser" })
+        t.addView(text(13f, col(R.color.muted)).apply {
+            text = when {
+                pkg == null -> "Off — ask every time"
+                name == null -> "The chosen browser is not installed — asking every time"
+                else -> "Every link opens in $name without asking (site rules still apply)"
+            }
+            setPadding(0, dp(4), 0, 0)
+        })
+        row.addView(t, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        row.addView(sw)
+        alwaysRow.addView(row)
+    }
+
+    private fun chooseAlways() {
+        val all = Browsers.list(this, includeHidden = true)
+        val labels = arrayOf("Off — ask every time") + all.map { it.label }.toTypedArray()
+        val cur = Browsers.always(this)
+        val checked = if (cur == null) 0 else all.indexOfFirst { it.pkg == cur } + 1
+        AlertDialog.Builder(this)
+            .setTitle("Always open in")
+            .setSingleChoiceItems(labels, checked) { d, which ->
+                Browsers.setAlways(this, if (which == 0) null else all[which - 1].pkg)
+                d.dismiss()
+                fillAlways()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun section(title: String, note: String?): View {

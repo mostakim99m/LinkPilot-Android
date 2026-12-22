@@ -33,6 +33,7 @@ object Browsers {
     private const val MAX_RECENT = 30
     const val OPT_CLEAN = "clean_links"
     const val OPT_APPS = "show_apps"
+    private const val ALWAYS = "always_pkg"
 
     private fun prefs(c: Context) = c.getSharedPreferences("linkpilot", Context.MODE_PRIVATE)
     private fun rulePrefs(c: Context) = c.getSharedPreferences("site_rules", Context.MODE_PRIVATE)
@@ -48,6 +49,10 @@ object Browsers {
     // ------------------------------------------------------------------ options
     fun option(c: Context, key: String): Boolean = prefs(c).getBoolean(key, true)
     fun setOption(c: Context, key: String, on: Boolean) = prefs(c).edit().putBoolean(key, on).apply()
+
+    /** The browser that opens every link without asking; null = ask (the default). */
+    fun always(c: Context): String? = prefs(c).getString(ALWAYS, null)?.takeIf { it.isNotEmpty() }
+    fun setAlways(c: Context, pkg: String?) = prefs(c).edit().putString(ALWAYS, pkg ?: "").apply()
 
     // ------------------------------------------------------------------ recent / hidden
     fun recent(c: Context): List<String> =

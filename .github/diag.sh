@@ -24,32 +24,21 @@ done
 adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 60; wait_anr
 adb shell am start -W -a android.settings.SETTINGS; sleep 3
 
-# 1. tracking removed, settings icon present
-open_link "https://www.wikipedia.org/wiki/Dhaka?utm_source=fb&utm_medium=x&fbclid=ABC&lang=en"
-shot clean 3; ui; cp /tmp/ui.xml diag/clean.xml
-# 2. apps for a link (Maps / YouTube if the image has them)
-adb shell input keyevent KEYCODE_BACK; sleep 2
-open_link "https://maps.google.com/?q=Dhaka"; shot apps 3
-adb shell input keyevent KEYCODE_BACK; sleep 2
-# 3. long-press menu, then "Always open ... here"
-open_link "https://news.ycombinator.com/item?id=1"; sleep 3; wait_anr
-hold "DuckDuckGo"; shot menu 2
-tap "Always open news.ycombinator.com here"; sleep 6; top > diag/rule-first.txt
+# always open in one browser: off by default, then choose Chrome
+adb shell am start -W -n com.linkpilot.app/.MainActivity; sleep 4; wait_anr
+adb shell input swipe 540 1900 540 300 400; sleep 2
+shot opt-off 1
+tap "Always open in one browser"; shot dialog 2
+tap "Chrome"; sleep 2; shot opt-on 1
 adb shell input keyevent KEYCODE_HOME; sleep 2
-adb shell am start -W -a android.settings.SETTINGS; sleep 3
-open_link "https://news.ycombinator.com/news"; sleep 6; top > diag/rule-second.txt
+open_link "https://example.com/always"; sleep 8; top > diag/always.txt
 adb shell input keyevent KEYCODE_HOME; sleep 2
-# 4. settings screen with the rule; scroll down
-adb shell am start -W -n com.linkpilot.app/.MainActivity; shot main-top 4
-adb shell input swipe 540 1900 540 500 400; shot main-bottom 2
-ui; cp /tmp/ui.xml diag/main.xml
-# 5. settings icon on the sheet opens LinkPilot
+# hold menu text
+adb shell am start -W -n com.linkpilot.app/.MainActivity; sleep 3
+adb shell input swipe 540 1900 540 300 400; sleep 2
+tap "Always open in one browser"; sleep 2; tap "Off — ask every time"; sleep 2
 adb shell input keyevent KEYCODE_HOME; sleep 2
-open_link "https://example.com/"; sleep 3; wait_anr
-ui; xy=$(python3 -c "
-import re
-x=open('/tmp/ui.xml').read()
-m=re.search(r'content-desc=\"LinkPilot settings\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"',x)
-print('' if not m else '%d %d'%((int(m[1])+int(m[3]))//2,(int(m[2])+int(m[4]))//2))"); adb shell input tap $xy; sleep 4; top > diag/settings-icon.txt
+open_link "https://www.bbc.com/news"; sleep 3; wait_anr
+hold "Chrome"; shot menu 2
 adb logcat -d -s AndroidRuntime:E > diag/crash.txt
 true

@@ -57,11 +57,10 @@ class PickActivity : Activity() {
             uri = cleaned; removed = names
         }
         link = uri
-        // a site rule opens the link straight away, without showing the sheet
-        Browsers.ruleFor(this, uri)?.let { pkg ->
-            Browsers.resolveIn(this, pkg, uri)?.let { b ->
-                try { startActivity(Browsers.openIntent(b, uri, intent)); finishNow(); return } catch (_: Exception) { }
-            }
+        // a site rule, then "always open in one browser", opens the link without showing the sheet
+        for (pkg in listOfNotNull(Browsers.ruleFor(this, uri), Browsers.always(this))) {
+            val b = Browsers.resolveIn(this, pkg, uri) ?: continue
+            try { startActivity(Browsers.openIntent(b, uri, intent)); finishNow(); return } catch (_: Exception) { }
         }
         edgeToEdge(!isNight())
         val browsers = Browsers.forLink(this, uri)
@@ -245,7 +244,7 @@ class PickActivity : Activity() {
         val uri = link ?: return
         val site = Browsers.siteOf(uri)
         val m = PopupMenu(this, anchor, Gravity.END)
-        if (site.isNotEmpty()) m.menu.add(0, 1, 0, "Always open $site here")
+        if (site.isNotEmpty()) m.menu.add(0, 1, 0, "Always use for this site")
         if (b.canPrivate) m.menu.add(0, 2, 0, "Open in private tab")
         if (!b.isApp) m.menu.add(0, 3, 0, "Hide ${b.label}")
         m.setOnMenuItemClickListener { item ->

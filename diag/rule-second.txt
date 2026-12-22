@@ -1,1 +1,0 @@
-    topResumedActivity=ActivityRecord{b268b5a u0 com.duckduckgo.mobile.android/com.duckduckgo.app.browser.BrowserActivity t12}
