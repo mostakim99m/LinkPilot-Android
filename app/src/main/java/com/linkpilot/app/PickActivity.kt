@@ -21,6 +21,7 @@ import android.view.animation.DecelerateInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.PopupMenu
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
@@ -41,18 +42,29 @@ class PickActivity : Activity() {
     private lateinit var scrim: View
     private lateinit var sheet: LinearLayout
     private var link: Uri? = null
+    private var removed: List<String> = emptyList()
     private var closing = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        link = linkFrom(intent)
-        val uri = link
+        var uri = linkFrom(intent)
         if (uri == null) {
             Toast.makeText(this, "No link found", Toast.LENGTH_SHORT).show()
             finish(); return
         }
+        if (Browsers.option(this, Browsers.OPT_CLEAN)) {
+            val (cleaned, names) = Cleaner.clean(uri)
+            uri = cleaned; removed = names
+        }
+        link = uri
+        // a site rule opens the link straight away, without showing the sheet
+        Browsers.ruleFor(this, uri)?.let { pkg ->
+            Browsers.resolveIn(this, pkg, uri)?.let { b ->
+                try { startActivity(Browsers.openIntent(b, uri, intent)); finishNow(); return } catch (_: Exception) { }
+            }
+        }
         edgeToEdge(!isNight())
-        val browsers = Browsers.list(this, includeHidden = false)
+        val browsers = Browsers.forLink(this, uri)
         setContentView(build(uri, browsers))
         loadIcons(browsers)
         animateIn()
@@ -130,16 +142,26 @@ class PickActivity : Activity() {
             text = uri.toString(); maxLines = 2; ellipsize = TextUtils.TruncateAt.END
             setPadding(0, dp(4), 0, 0)
         })
+        if (removed.isNotEmpty()) texts.addView(text(12f, accent).apply {
+            text = "Tracking removed: " + removed.joinToString(", ")
+            maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+            setPadding(0, dp(4), 0, 0)
+        })
         head.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        head.addView(iconButton(R.drawable.ic_copy, muted, "Copy link") { copy(uri) }, LinearLayout.LayoutParams(dp(44), dp(44)))
-        head.addView(iconButton(R.drawable.ic_share, muted, "Share link") { share(uri) }, LinearLayout.LayoutParams(dp(44), dp(44)))
+        head.addView(iconButton(R.drawable.ic_copy, muted, "Copy link") { copy(uri) }, LinearLayout.LayoutParams(dp(42), dp(42)))
+        head.addView(iconButton(R.drawable.ic_share, muted, "Share link") { share(uri) }, LinearLayout.LayoutParams(dp(42), dp(42)))
+        head.addView(iconButton(R.drawable.ic_settings, muted, "LinkPilot settings") { openSettings() }, LinearLayout.LayoutParams(dp(42), dp(42)))
         sheet.addView(head)
 
-        sheet.addView(text(13f, muted, true).apply {
-            text = "Open with"
-            letterSpacing = 0.04f
+        val label = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.BOTTOM
             setPadding(dp(24), dp(22), dp(24), dp(8))
-        })
+        }
+        label.addView(text(13f, muted, true).apply { text = "Open with"; letterSpacing = 0.04f },
+            LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        if (browsers.isNotEmpty()) label.addView(text(12f, muted).apply { text = "Hold for more" })
+        sheet.addView(label)
 
         // browser list (scrolls when there are many)
         val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, dp(12), 0) }
@@ -178,6 +200,7 @@ class PickActivity : Activity() {
             val bg = if (last) Ui.round(col(R.color.accent_container), dpf(20f)) else null
             background = ripple(bg, dpf(20f))
             setOnClickListener { open(b) }
+            setOnLongClickListener { more(this, b); true }
         }
         val icon = ImageView(this)
         iconViews.add(icon)
@@ -186,7 +209,13 @@ class PickActivity : Activity() {
         t.addView(text(16f, if (last) col(R.color.on_accent_container) else onSurface, true).apply {
             text = b.label; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
         })
-        if (last) t.addView(text(12f, accent).apply { text = "Last used"; setPadding(0, dp(4), 0, 0) })
+        val sub = when {
+            last && b.isApp -> "Last used · App"
+            last -> "Last used"
+            b.isApp -> "App"
+            else -> null
+        }
+        if (sub != null) t.addView(text(12f, if (last) accent else col(R.color.muted)).apply { text = sub; setPadding(0, dp(4), 0, 0) })
         r.addView(t, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         r.layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(4) }
         return r
@@ -211,10 +240,45 @@ class PickActivity : Activity() {
     }
 
     // ------------------------------------------------------------------ actions
-    private fun open(b: Browser) {
+    /** Long press: always use it for this site, private tab, hide. */
+    private fun more(anchor: View, b: Browser) {
+        val uri = link ?: return
+        val site = Browsers.siteOf(uri)
+        val m = PopupMenu(this, anchor, Gravity.END)
+        if (site.isNotEmpty()) m.menu.add(0, 1, 0, "Always open $site here")
+        if (b.canPrivate) m.menu.add(0, 2, 0, "Open in private tab")
+        if (!b.isApp) m.menu.add(0, 3, 0, "Hide ${b.label}")
+        m.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                1 -> { Browsers.setRule(this, site, b.pkg); open(b) }
+                2 -> open(b, private = true)
+                3 -> { Browsers.setHidden(this, b.pkg, true); recreateList() }
+            }
+            true
+        }
+        m.show()
+    }
+
+    private fun recreateList() {
+        val uri = link ?: return
+        iconViews.clear()
+        val browsers = Browsers.forLink(this, uri)
+        val root = build(uri, browsers)
+        setContentView(root)
+        sheet.visibility = View.VISIBLE
+        scrim.alpha = 1f
+        loadIcons(browsers)
+    }
+
+    private fun openSettings() {
+        startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        finishNow()
+    }
+
+    private fun open(b: Browser, private: Boolean = false) {
         val uri = link ?: return
         try {
-            startActivity(Browsers.openIntent(b, uri, intent))
+            startActivity(Browsers.openIntent(b, uri, intent, private))
             Browsers.markUsed(this, b.pkg)
             finishNow()
         } catch (e: Exception) {

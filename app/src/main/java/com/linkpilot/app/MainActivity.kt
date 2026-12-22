@@ -23,6 +23,7 @@ import com.linkpilot.app.Ui.col
 import com.linkpilot.app.Ui.dp
 import com.linkpilot.app.Ui.dpf
 import com.linkpilot.app.Ui.edgeToEdge
+import com.linkpilot.app.Ui.iconButton
 import com.linkpilot.app.Ui.isNight
 import com.linkpilot.app.Ui.pill
 import com.linkpilot.app.Ui.ripple
@@ -33,6 +34,7 @@ class MainActivity : Activity() {
 
     private lateinit var statusBox: LinearLayout
     private lateinit var browserBox: LinearLayout
+    private lateinit var ruleBox: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,15 +58,22 @@ class MainActivity : Activity() {
         statusBox = card()
         page.addView(statusBox, cardParams())
 
-        page.addView(text(14f, col(R.color.accent), true).apply {
-            text = "Browsers"; setPadding(dp(4), dp(26), 0, dp(4))
-        })
-        page.addView(text(13f, col(R.color.muted)).apply {
-            text = "The picker shows the browser you used last at the top. Turn off browsers you never want to see."
-            setPadding(dp(4), 0, dp(4), dp(12))
-        })
+        page.addView(section("Browsers",
+            "The picker shows the browser you used last at the top. Turn off browsers you never want to see."))
         browserBox = card().apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
         page.addView(browserBox, cardParams())
+
+        page.addView(section("Site rules", "Links to these sites open straight away, without asking. " +
+            "Add one by holding a browser in the picker."))
+        ruleBox = card().apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
+        page.addView(ruleBox, cardParams())
+
+        page.addView(section("Options", null))
+        val opts = card().apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
+        opts.addView(optionRow("Remove tracking from links", "utm_source, fbclid, gclid and similar", Browsers.OPT_CLEAN))
+        opts.addView(divider(dp(14)))
+        opts.addView(optionRow("Show apps for the link", "e.g. YouTube or Play Store, next to the browsers", Browsers.OPT_APPS))
+        page.addView(opts, cardParams())
 
         page.addView(text(14f, col(R.color.accent), true).apply {
             text = "Reset recent order"
@@ -103,6 +112,84 @@ class MainActivity : Activity() {
     private fun refresh() {
         fillStatus()
         fillBrowsers()
+        fillRules()
+    }
+
+    private fun section(title: String, note: String?): View {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(4), dp(26), dp(4), dp(12)) }
+        box.addView(text(14f, col(R.color.accent), true).apply { text = title })
+        if (note != null) box.addView(text(13f, col(R.color.muted)).apply { text = note; setPadding(0, dp(4), 0, 0) })
+        return box
+    }
+
+    private fun divider(start: Int) = View(this).apply {
+        setBackgroundColor(col(R.color.outline))
+        layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, 1).apply { marginStart = start; marginEnd = dp(14) }
+    }
+
+    private fun switchView(on: Boolean) = Switch(this).apply {
+        isChecked = on
+        thumbTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+            intArrayOf(col(R.color.accent), col(R.color.surface)))
+        trackTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+            intArrayOf(col(R.color.accent_container), col(R.color.outline)))
+        isClickable = false
+    }
+
+    private fun optionRow(title: String, note: String, key: String): View {
+        val sw = switchView(Browsers.option(this, key))
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(64)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            background = ripple(null, dpf(18f))
+            setOnClickListener { sw.isChecked = !sw.isChecked; Browsers.setOption(this@MainActivity, key, sw.isChecked) }
+        }
+        val t = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, 0, dp(10), 0) }
+        t.addView(text(16f, col(R.color.on_surface), true).apply { text = title })
+        t.addView(text(13f, col(R.color.muted)).apply { text = note; setPadding(0, dp(4), 0, 0) })
+        row.addView(t, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        row.addView(sw)
+        return row
+    }
+
+    private fun fillRules() {
+        ruleBox.removeAllViews()
+        val rules = Browsers.rules(this)
+        if (rules.isEmpty()) {
+            ruleBox.addView(text(15f, col(R.color.muted)).apply {
+                text = "No rules yet."
+                setPadding(dp(14), dp(14), dp(14), dp(14))
+            })
+            return
+        }
+        val pm = packageManager
+        rules.forEachIndexed { i, (site, pkg) ->
+            if (i > 0) ruleBox.addView(divider(dp(68)))
+            val info = try { pm.getApplicationInfo(pkg, 0) } catch (_: Exception) { null }
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = dp(64)
+                setPadding(dp(14), dp(8), dp(4), dp(8))
+            }
+            row.addView(ImageView(this).apply { info?.let { setImageDrawable(pm.getApplicationIcon(it)) } },
+                LinearLayout.LayoutParams(dp(40), dp(40)))
+            val t = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), 0, dp(10), 0) }
+            t.addView(text(16f, col(R.color.on_surface), true).apply {
+                text = site; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+            })
+            t.addView(text(13f, col(R.color.muted)).apply {
+                text = info?.let { "Opens in " + pm.getApplicationLabel(it) } ?: "App not installed — rule is skipped"
+                setPadding(0, dp(4), 0, 0)
+            })
+            row.addView(t, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            row.addView(iconButton(R.drawable.ic_close, col(R.color.muted), "Remove rule for $site") {
+                Browsers.removeRule(this@MainActivity, site); fillRules()
+            }, LinearLayout.LayoutParams(dp(44), dp(44)))
+            ruleBox.addView(row)
+        }
     }
 
     // ------------------------------------------------------------------ default browser
@@ -183,16 +270,8 @@ class MainActivity : Activity() {
         }
         val pm = packageManager
         all.forEachIndexed { i, b ->
-            if (i > 0) browserBox.addView(View(this).apply { setBackgroundColor(col(R.color.outline)) },
-                LinearLayout.LayoutParams(MATCH_PARENT, 1).apply { marginStart = dp(68); marginEnd = dp(14) })
-            val sw = Switch(this).apply {
-                isChecked = b.pkg !in hidden
-                thumbTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-                    intArrayOf(col(R.color.accent), col(R.color.surface)))
-                trackTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-                    intArrayOf(col(R.color.accent_container), col(R.color.outline)))
-                isClickable = false
-            }
+            if (i > 0) browserBox.addView(divider(dp(68)))
+            val sw = switchView(b.pkg !in hidden)
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL

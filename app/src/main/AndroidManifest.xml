@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Lists the apps that can open a given link (YouTube, Play Store, ...) next to the browsers.
+         Fine for an app installed from GitHub; nothing leaves the phone. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        xmlns:tools="http://schemas.android.com/tools" tools:ignore="QueryAllPackagesPermission" />
+
     <!-- Android 11+: lets the app see the installed browsers. -->
     <queries>
         <intent>
