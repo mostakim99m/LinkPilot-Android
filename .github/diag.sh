@@ -21,9 +21,11 @@ PY
   echo "tap $1 at $xy"; [ -n "$xy" ] && adb shell input tap $xy
 }
 adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 2
+sleep 20; tap_text "Wait"; sleep 2; tap_text "Wait"; sleep 2
 adb shell am start -W -n com.linkpilot.app/.MainActivity; shot main-light 6
 adb shell am start -W -a android.intent.action.VIEW -d "https://github.com/mostakim99m/LinkPilot" -n com.linkpilot.app/.PickActivity | tee diag/start-time.txt
 shot pick-first 2
+tap_text "Wait"; sleep 1
 tap_text "DuckDuckGo"; sleep 6
 adb shell dumpsys activity activities | grep -m3 -E "topResumedActivity|mResumedActivity" > diag/after-tap.txt
 adb shell input keyevent KEYCODE_HOME; sleep 2

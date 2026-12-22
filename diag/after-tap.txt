@@ -1,1 +1,0 @@
-    topResumedActivity=ActivityRecord{6070536 u0 com.linkpilot.app/.PickActivity t8}
