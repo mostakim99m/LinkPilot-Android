@@ -9,7 +9,7 @@ m=re.search(r'text="%s"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'%re.escape(s
 print("" if not m else "%d %d"%((int(m[1])+int(m[3]))//2,(int(m[2])+int(m[4]))//2))
 PY
 }
-tap() { ui; xy=$(xy_of "$1"); echo "tap $1 at $xy"; [ -n "$xy" ] && adb shell input tap $xy; }
+tap() { wait_anr; ui; xy=$(xy_of "$1"); echo "tap $1 at $xy"; [ -n "$xy" ] && adb shell input tap $xy; }
 hold() { ui; xy=$(xy_of "$1"); echo "hold $1 at $xy"; [ -n "$xy" ] && adb shell input swipe $xy $xy 900; }
 wait_anr() { for k in 1 2 3; do ui; xy=$(xy_of "Wait"); [ -z "$xy" ] && return; adb shell input tap $xy; sleep 3; done; }
 shot() { sleep "$2"; wait_anr; adb exec-out screencap -p > "diag/$1.png"; }
@@ -31,14 +31,7 @@ shot opt-off 1
 tap "Always open in one browser"; shot dialog 2
 tap "Chrome"; sleep 2; shot opt-on 1
 adb shell input keyevent KEYCODE_HOME; sleep 2
-open_link "https://example.com/always"; sleep 8; top > diag/always.txt
+open_link "https://example.com/always"; sleep 8; wait_anr; top > diag/always.txt; shot always 1
 adb shell input keyevent KEYCODE_HOME; sleep 2
-# hold menu text
-adb shell am start -W -n com.linkpilot.app/.MainActivity; sleep 3
-adb shell input swipe 540 1900 540 300 400; sleep 2
-tap "Always open in one browser"; sleep 2; tap "Off — ask every time"; sleep 2
-adb shell input keyevent KEYCODE_HOME; sleep 2
-open_link "https://www.bbc.com/news"; sleep 3; wait_anr
-hold "Chrome"; shot menu 2
 adb logcat -d -s AndroidRuntime:E > diag/crash.txt
 true
