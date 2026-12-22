@@ -13,6 +13,7 @@ Choose the browser every time you open a link — the ones you used recently com
 - Hold a browser for more: **Always use for this site**, **Open in private tab** (Firefox and Firefox-based browsers), **Hide**.
 - Optional **Always open in one browser** (off by default) — links skip the sheet; site rules still apply.
 - Copy or share the link straight from the sheet; also works from the share menu ("Open link with…").
+- Optional **grid layout**: browsers as icons, four in a row in the sheet and three on the main screen.
 - Options and site rules live under the ⚙ icon on the main screen.
 - Follows your wallpaper colours (Android 12+) and light/dark theme.
 - No libraries, no internet permission — tiny and instant.
