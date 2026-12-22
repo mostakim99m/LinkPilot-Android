@@ -33,7 +33,7 @@ curl -sL -o /tmp/kutir.apk https://github.com/mostakim99m/Kutir/releases/downloa
 adb shell am start -W -n com.linkpilot.app/.MainActivity; sleep 4
 desc_tap "Settings"; sleep 3; adb shell input swipe 540 1900 540 400 400; sleep 2
 tap "Grid layout"; shot grid-setting 2
-desc_tap "Back"; shot main-grid 3
+desc_tap "Back"; sleep 3; tap "Kutir"; shot main-grid 3
 adb shell cmd uimode night yes; sleep 3
 adb shell am start -W -n com.linkpilot.app/.MainActivity; shot main-grid-dark 3
 adb shell am start -W -a android.settings.SETTINGS; sleep 3

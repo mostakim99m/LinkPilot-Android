@@ -164,24 +164,37 @@ class MainActivity : Page() {
         }
     }
 
+    /** Grid cell: tap to show or hide; a hidden browser is faded and marked "Hidden". */
     private fun gridCell(b: Browser, shown: Boolean, pm: android.content.pm.PackageManager): View {
-        val sw = switchView(shown)
+        var on = shown
+        val icon = ImageView(this).apply { setImageDrawable(b.icon(pm)) }
+        val name = text(14f, col(R.color.on_surface), true).apply {
+            text = b.label; gravity = Gravity.CENTER; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+            setPadding(0, dp(8), 0, dp(2))
+        }
+        val state = text(12f, col(R.color.accent)).apply { gravity = Gravity.CENTER }
+        fun paint() {
+            icon.alpha = if (on) 1f else 0.35f
+            name.alpha = if (on) 1f else 0.5f
+            state.text = if (on) "Shown" else "Hidden"
+            state.setTextColor(col(if (on) R.color.accent else R.color.muted))
+        }
+        paint()
         val c = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(dp(4), dp(14), dp(4), dp(10))
+            setPadding(dp(4), dp(14), dp(4), dp(12))
             background = ripple(null, dpf(18f))
+            contentDescription = b.label
             setOnClickListener {
-                sw.isChecked = !sw.isChecked
-                Browsers.setHidden(this@MainActivity, b.pkg, !sw.isChecked)
+                on = !on
+                Browsers.setHidden(this@MainActivity, b.pkg, !on)
+                paint()
             }
         }
-        c.addView(ImageView(this).apply { setImageDrawable(b.icon(pm)) }, LinearLayout.LayoutParams(dp(44), dp(44)))
-        c.addView(text(14f, col(R.color.on_surface), true).apply {
-            text = b.label; gravity = Gravity.CENTER; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
-            setPadding(0, dp(8), 0, dp(4))
-        }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-        c.addView(sw)
+        c.addView(icon, LinearLayout.LayoutParams(dp(44), dp(44)))
+        c.addView(name, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        c.addView(state, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         return c
     }
 
