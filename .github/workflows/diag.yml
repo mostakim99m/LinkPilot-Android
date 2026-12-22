@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/node_modules /opt/hostedtoolcache/CodeQL && df -h /
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
@@ -24,6 +26,7 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: false
+          disk-size: 3000M
           script: bash .github/diag.sh
       - name: Commit screenshots
         if: always()
