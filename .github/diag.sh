@@ -30,18 +30,13 @@ x=open('/tmp/ui.xml').read()
 m=re.search(r'content-desc=\"$1\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"',x)
 print('' if not m else '%d %d'%((int(m[1])+int(m[3]))//2,(int(m[2])+int(m[4]))//2))"); echo "desc_tap $1 at $xy"; [ -n "$xy" ] && adb shell input tap $xy; }
 curl -sL -o /tmp/kutir.apk https://github.com/mostakim99m/Kutir/releases/download/v2.4.1/Kutir-2.4.1.apk && adb install -r /tmp/kutir.apk
-adb logcat -c
-# 1. the owner's case: LinkPilot "Try a link", pick Kutir (no lite app for github.com)
 adb shell am start -W -n com.linkpilot.app/.MainActivity; sleep 4
-tap "Try a link"; shot k1-sheet 3
-tap "Kutir"; shot k1-after 8; top > diag/k1.txt
-adb shell input keyevent KEYCODE_HOME; sleep 2
-# 2. the same with LinkPilot as the default browser
-adb shell cmd role add-role-holder android.app.role.BROWSER com.linkpilot.app 0
-adb shell cmd role get-role-holders android.app.role.BROWSER > diag/role.txt
-adb shell am start -W -n com.linkpilot.app/.MainActivity; sleep 4
-tap "Try a link"; sleep 3; tap "Kutir"; shot k2-after 8; top > diag/k2.txt
-adb shell input keyevent KEYCODE_HOME; sleep 2
-adb logcat -d | grep -E "ActivityTaskManager: START|Background|BAL_BLOCK|Abort|AndroidRuntime|com.kutir" | cut -c 1-300 > diag/k-log.txt
+desc_tap "Settings"; sleep 3; adb shell input swipe 540 1900 540 400 400; sleep 2
+tap "Grid layout"; shot grid-setting 2
+desc_tap "Back"; shot main-grid 3
+adb shell cmd uimode night yes; sleep 3
+adb shell am start -W -n com.linkpilot.app/.MainActivity; shot main-grid-dark 3
+adb shell am start -W -a android.settings.SETTINGS; sleep 3
+open_link "https://www.wikipedia.org/wiki/Dhaka"; shot sheet-grid-dark 3
 adb logcat -d -s AndroidRuntime:E > diag/crash.txt
 true

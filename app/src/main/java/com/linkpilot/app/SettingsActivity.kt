@@ -50,7 +50,7 @@ class SettingsActivity : Page() {
         opts.addView(divider(dp(14)))
         opts.addView(optionRow("Show apps for the link", "e.g. YouTube or Play Store, next to the browsers", Browsers.OPT_APPS))
         opts.addView(divider(dp(14)))
-        opts.addView(optionRow("Grid layout", "Show the picker's browsers as icons, four in a row", Browsers.OPT_GRID))
+        opts.addView(optionRow("Grid layout", "Browsers as icons: four in a row in the picker, three on the main screen", Browsers.OPT_GRID))
         page.addView(opts, cardParams())
 
         page.addView(section("Site rules", "Links to these sites open straight away, without asking. " +

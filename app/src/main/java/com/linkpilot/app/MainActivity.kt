@@ -132,6 +132,15 @@ class MainActivity : Page() {
             return
         }
         val pm = packageManager
+        if (Browsers.option(this, Browsers.OPT_GRID)) {
+            // same layout as the picker: icons in a grid, three in a row
+            all.chunked(GRID_COLUMNS).forEach { chunk ->
+                val line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; weightSum = GRID_COLUMNS.toFloat() }
+                for (b in chunk) line.addView(gridCell(b, b.pkg !in hidden, pm), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                browserBox.addView(line)
+            }
+            return
+        }
         all.forEachIndexed { i, b ->
             if (i > 0) browserBox.addView(divider(dp(68)))
             val sw = switchView(b.pkg !in hidden)
@@ -155,5 +164,29 @@ class MainActivity : Page() {
         }
     }
 
-    private companion object { const val REQ_ROLE = 1 }
+    private fun gridCell(b: Browser, shown: Boolean, pm: android.content.pm.PackageManager): View {
+        val sw = switchView(shown)
+        val c = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(4), dp(14), dp(4), dp(10))
+            background = ripple(null, dpf(18f))
+            setOnClickListener {
+                sw.isChecked = !sw.isChecked
+                Browsers.setHidden(this@MainActivity, b.pkg, !sw.isChecked)
+            }
+        }
+        c.addView(ImageView(this).apply { setImageDrawable(b.icon(pm)) }, LinearLayout.LayoutParams(dp(44), dp(44)))
+        c.addView(text(14f, col(R.color.on_surface), true).apply {
+            text = b.label; gravity = Gravity.CENTER; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+            setPadding(0, dp(8), 0, dp(4))
+        }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        c.addView(sw)
+        return c
+    }
+
+    private companion object {
+        const val REQ_ROLE = 1
+        const val GRID_COLUMNS = 3
+    }
 }
