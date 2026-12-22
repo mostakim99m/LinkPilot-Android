@@ -29,8 +29,10 @@ tap_text "Wait"; sleep 1
 tap_text "DuckDuckGo"; sleep 6
 adb shell dumpsys activity activities | grep -m3 -E "topResumedActivity|mResumedActivity" > diag/after-tap.txt
 adb shell input keyevent KEYCODE_HOME; sleep 2
-adb shell am start -W -a android.intent.action.VIEW -d "https://www.wikipedia.org/wiki/Bangladesh" -n com.linkpilot.app/.PickActivity
-shot pick-recent 2
+# from another app (Settings): it must stay visible behind the sheet
+adb shell am start -W -a android.settings.SETTINGS; sleep 3
+adb shell am start -W -f 0x10000000 -a android.intent.action.VIEW -d "https://www.wikipedia.org/wiki/Bangladesh" -n com.linkpilot.app/.PickActivity
+shot pick-recent 3
 adb shell input keyevent KEYCODE_BACK; sleep 2
 adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'look at www.example.org/page please' -n com.linkpilot.app/.PickActivity"
 shot share 3

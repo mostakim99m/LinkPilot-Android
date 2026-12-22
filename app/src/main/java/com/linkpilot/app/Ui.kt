@@ -66,7 +66,7 @@ object Ui {
             text = label
             gravity = Gravity.CENTER
             minHeight = dp(48)
-            maxLines = 1
+            isSingleLine = true
             setPadding(dp(12), 0, dp(12), 0)
             background = ripple(round(bg, dpf(24f)), dpf(24f))
             setOnClickListener { onClick() }

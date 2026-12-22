@@ -128,7 +128,9 @@ class MainActivity : Activity() {
         row.addView(t, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         statusBox.addView(row)
 
-        val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(18), 0, 0) }
+        val buttons = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; isBaselineAligned = false; setPadding(0, dp(18), 0, 0)
+        }
         if (!ok) {
             buttons.addView(pill("Set as default", col(R.color.accent), col(R.color.on_accent)) { askDefault() },
                 LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { marginEnd = dp(10) })
