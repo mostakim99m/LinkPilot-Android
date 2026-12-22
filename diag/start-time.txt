@@ -1,0 +1,7 @@
+Starting: Intent { act=android.intent.action.VIEW dat=https://www.wikipedia.org/... cmp=com.linkpilot.app/.PickActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.linkpilot.app/.PickActivity
+TotalTime: 754
+WaitTime: 790
+Complete
