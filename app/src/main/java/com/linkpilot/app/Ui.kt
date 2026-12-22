@@ -65,8 +65,8 @@ object Ui {
         text(15f, fg, true).apply {
             text = label
             gravity = Gravity.CENTER
+            isSingleLine = true // before minHeight: single line resets the minimum height
             minHeight = dp(48)
-            isSingleLine = true
             setPadding(dp(12), 0, dp(12), 0)
             background = ripple(round(bg, dpf(24f)), dpf(24f))
             setOnClickListener { onClick() }
