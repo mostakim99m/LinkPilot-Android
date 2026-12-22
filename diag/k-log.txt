@@ -1,0 +1,129 @@
+12-22 08:17:03.264   527   827 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10195, mPackageName='com.kutir.app, mAppProcessToken='null'}
+12-22 08:17:03.873   527  1937 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.linkpilot.app/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-22 08:17:03.999   856   856 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.kutir.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-22 08:17:04.522  1640  1640 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.kutir.app], userId:[0], reason:[package is added.].
+12-22 08:17:04.816   856   866 I ssioncontroller: Background young concurrent copying GC freed 110961(5812KB) AllocSpace objects, 0(0B) LOS objects, 36% free, 8842KB/13MB, paused 28us,13us total 415.768ms
+12-22 08:17:04.913  1065  1065 D CarrierSvcBindHelper: onPackageModified: com.kutir.app
+12-22 08:17:05.108  1065  1367 D ImsResolver: maybeAddedImsService, packageName: com.kutir.app
+12-22 08:17:05.128  5487  5954 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.kutir.app
+12-22 08:17:05.242  5487  6086 I FontLog : Package com.kutir.app has no metadata [CONTEXT service_id=132 ]
+12-22 08:17:05.254  5545  6095 I BlockstoreStorage: Clearing Blockstore Data for package com.kutir.app [CONTEXT service_id=258 ]
+12-22 08:17:06.024   527   541 I system_server: Background concurrent copying GC freed 612219(27MB) AllocSpace objects, 16(308KB) LOS objects, 42% free, 32MB/56MB, paused 67us,57us total 2.827s
+12-22 08:17:06.420  1640  1640 I AiAiEcho: AppFetcherImpl onPackageChanged com.kutir.app.
+12-22 08:17:06.421  1640  3191 I AiAiEcho: AppIndexer Package:[com.kutir.app] UserProfile:[0] Enabled:[true].
+12-22 08:17:06.426  1640  3191 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.kutir.app], userId:[0], reason:[package is updated.].
+12-22 08:17:06.927   527  1853 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10121; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService
+12-22 08:17:11.785  6155  6155 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:17:11.789  6155  6155 I AndroidRuntime: Using default boot image
+12-22 08:17:11.789  6155  6155 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:17:11.908  6155  6155 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:17:12.986  6155  6155 D AndroidRuntime: Shutting down VM
+12-22 08:17:13.145  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:14.056  5545  5556 I gle.android.gms: Background young concurrent copying GC freed 153161(7174KB) AllocSpace objects, 61(2436KB) LOS objects, 33% free, 15MB/23MB, paused 42us,39us total 108.337ms
+12-22 08:17:14.067  6182  6182 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:17:14.070  6182  6182 I AndroidRuntime: Using default boot image
+12-22 08:17:14.070  6182  6182 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:17:14.211  6182  6182 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:17:15.272  6182  6182 D AndroidRuntime: Shutting down VM
+12-22 08:17:15.363  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:16.215   527  1937 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://github.com/... cmp=com.linkpilot.app/.PickActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-22 08:17:19.566  1018  1024 I rkstack.process: Background young concurrent copying GC freed 30116(1866KB) AllocSpace objects, 0(0B) LOS objects, 36% free, 3378KB/5355KB, paused 20us,13us total 298.293ms
+12-22 08:17:19.851  6214  6214 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:17:19.863  6214  6214 I AndroidRuntime: Using default boot image
+12-22 08:17:19.863  6214  6214 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:17:20.029  6214  6214 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:17:21.076  6214  6214 D AndroidRuntime: Shutting down VM
+12-22 08:17:21.308  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:22.400  6236  6236 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:17:22.404  6236  6236 I AndroidRuntime: Using default boot image
+12-22 08:17:22.405  6236  6236 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:17:22.520  6236  6236 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:17:23.614  6236  6236 D AndroidRuntime: Shutting down VM
+12-22 08:17:23.759  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:24.621  6255  6255 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:17:24.625  6255  6255 I AndroidRuntime: Using default boot image
+12-22 08:17:24.625  6255  6255 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:17:24.710  6255  6255 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:17:25.774  6255  6255 D AndroidRuntime: Shutting down VM
+12-22 08:17:25.893  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:26.726   527  1724 V SplashScreenExceptionList: SplashScreen checking exception for package com.kutir.app (target sdk:34) -> false
+12-22 08:17:26.734   855   889 V WindowManagerShell: Transition requested: android.os.BinderProxy@761a2cc TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABL
+12-22 08:17:26.743   527  1724 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://github.com/... flg=0x10000000 cmp=com.kutir.app/.LinkActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-22 08:17:26.946   527   563 I ActivityManager: Start proc 6282:com.kutir.app/u0a195 for next-top-activity {com.kutir.app/com.kutir.app.LinkActivity}
+12-22 08:17:27.104  6282  6282 I com.kutir.app: Using CollectorTypeCC GC.
+12-22 08:17:27.105  6282  6282 W com.kutir.app: Unexpected CPU variant for x86: x86_64.
+12-22 08:17:27.105  6282  6282 W com.kutir.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-22 08:17:27.125  6282  6282 E com.kutir.app: Not starting debugger since process cannot load the jdwp agent.
+12-22 08:17:27.824  6282  6282 D nativeloader: Configuring clns-6 for other apk /data/app/~~kDJD_vcJ0kpyt4oXxfafbg==/com.kutir.app-YQRWBimnmMbKDO29CDiQUg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~kDJD_vcJ0kpyt4oXxfafbg==/com.kutir.app-YQRWBimnmMbKDO29CDiQUg==/lib/x
+12-22 08:17:28.117  6282  6282 V GraphicsEnvironment: ANGLE GameManagerService for com.kutir.app: false
+12-22 08:17:28.118  6282  6282 V GraphicsEnvironment: com.kutir.app is not listed in per-application setting
+12-22 08:17:28.182  6282  6282 E com.kutir.app: Invalid resource ID 0x00000000.
+12-22 08:17:28.241   527  1724 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://github.com/... flg=0x10000400} with LAUNCH_MULTIPLE from uid 10195 result code=-91
+12-22 08:17:28.277   527  1724 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://github.com/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10195 (BAL_ALLOW_VISIBLE_WINDOW) result 
+12-22 08:17:28.444   527   841 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://github.com/... flg=0x10800000 pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10149 (BAL_ALLOW_VISIBLE_
+12-22 08:17:28.510   527  1703 I ActivityTaskManager: START u0 {cmp=com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10149 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-22 08:17:30.185   527   551 V WindowManager: Sent Transition #13 createdAt=12-22 08:17:26.703 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWS
+12-22 08:17:30.282  2657  2690 I .android.chrome: Background concurrent copying GC freed 9255(576KB) AllocSpace objects, 10(1388KB) LOS objects, 49% free, 3707KB/7415KB, paused 19us,12us total 339.421ms
+12-22 08:17:33.474  6282  6407 D ProfileInstaller: Installing profile for com.kutir.app
+12-22 08:17:34.749  6429  6429 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:17:34.757  6429  6429 I AndroidRuntime: Using default boot image
+12-22 08:17:34.757  6429  6429 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:17:34.964  6429  6429 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:17:36.033  6429  6429 D AndroidRuntime: Shutting down VM
+12-22 08:17:36.135  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:37.320   527   552 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-22 08:17:40.246   527  1203 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.linkpilot.app/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+12-22 08:17:40.875   527   626 D ActivityManager: freezing 6282 com.kutir.app
+12-22 08:17:44.714  2657  2657 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5398
+12-22 08:17:44.723  2657  2657 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5225
+12-22 08:17:44.873  2657  2657 W chromium: [WARNING:controller_impl.cc(1188)] Background download complete, client: 6, completion type: 0, file size:5112
+12-22 08:17:45.244  2657  2690 I .android.chrome: Background young concurrent copying GC freed 29469(1567KB) AllocSpace objects, 21(1472KB) LOS objects, 43% free, 4195KB/7415KB, paused 24us,15us total 211.521ms
+12-22 08:17:45.254  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:47.376  6538  6538 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:17:47.385  6538  6538 I AndroidRuntime: Using default boot image
+12-22 08:17:47.385  6538  6538 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:17:47.500  6538  6538 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:17:48.604  6538  6538 D AndroidRuntime: Shutting down VM
+12-22 08:17:48.694  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:49.540  6556  6556 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:17:49.544  6556  6556 I AndroidRuntime: Using default boot image
+12-22 08:17:49.544  6556  6556 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:17:49.638  6556  6556 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:17:50.687  6556  6556 D AndroidRuntime: Shutting down VM
+12-22 08:17:50.803  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:51.615   527   940 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://github.com/... cmp=com.linkpilot.app/.PickActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-22 08:17:55.010  6584  6584 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:17:55.021  6584  6584 I AndroidRuntime: Using default boot image
+12-22 08:17:55.021  6584  6584 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:17:55.158  6584  6584 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:17:56.211  6584  6584 D AndroidRuntime: Shutting down VM
+12-22 08:17:56.300  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:57.131  6601  6601 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:17:57.135  6601  6601 I AndroidRuntime: Using default boot image
+12-22 08:17:57.135  6601  6601 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:17:57.217  6601  6601 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:17:58.282  6601  6601 D AndroidRuntime: Shutting down VM
+12-22 08:17:58.401  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:17:59.222   527  1203 V SplashScreenExceptionList: SplashScreen checking exception for package com.kutir.app (target sdk:34) -> false
+12-22 08:17:59.224   855   889 V WindowManagerShell: Transition requested: android.os.BinderProxy@eeda153 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABL
+12-22 08:17:59.225   527  1203 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://github.com/... flg=0x10000000 cmp=com.kutir.app/.LinkActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-22 08:17:59.494   527   554 D ActivityManager: sync unfroze 6282 com.kutir.app for 1
+12-22 08:17:59.540  6282  6282 E com.kutir.app: Invalid resource ID 0x00000000.
+12-22 08:17:59.544   527  1203 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://github.com/... flg=0x10000400} with LAUNCH_MULTIPLE from uid 10195 result code=-91
+12-22 08:17:59.562   527  1203 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://github.com/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10195 (BAL_ALLOW_VISIBLE_WINDOW) result 
+12-22 08:17:59.676  1124  1135 I s.nexuslauncher: Background young concurrent copying GC freed 10505(659KB) AllocSpace objects, 2(104KB) LOS objects, 7% free, 10MB/10MB, paused 20us,14us total 107.433ms
+12-22 08:17:59.775   527  1890 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://github.com/... flg=0x10800000 pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10149 (BAL_ALLOW_VISIBLE_
+12-22 08:17:59.817   527  2014 I ActivityTaskManager: START u0 {cmp=com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10149 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-22 08:18:01.438   527   551 V WindowManager: Sent Transition #17 createdAt=12-22 08:17:59.212 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWS
+12-22 08:18:06.502  5487  5493 I .gms.persistent: Background concurrent copying GC freed 329818(13MB) AllocSpace objects, 17(1040KB) LOS objects, 49% free, 13MB/27MB, paused 67us,105us total 136.593ms
+12-22 08:18:07.409  6669  6669 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 08:18:07.423  6669  6669 I AndroidRuntime: Using default boot image
+12-22 08:18:07.423  6669  6669 I AndroidRuntime: Leaving lock profiling enabled
+12-22 08:18:07.601  3310  4192 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [
+12-22 08:18:07.657  3310  4192 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-22 08:18:07.728  1065  1077 I m.android.phone: Background young concurrent copying GC freed 74515(3783KB) AllocSpace objects, 0(0B) LOS objects, 45% free, 4206KB/7663KB, paused 26us,15us total 112.035ms
+12-22 08:18:07.794  6669  6669 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 08:18:08.822  6669  6669 D AndroidRuntime: Shutting down VM
+12-22 08:18:08.950  1743  2508 W SearchServiceCore: Abort, client detached.
+12-22 08:18:10.100   527   552 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-22 08:18:12.398   527   626 D ActivityManager: freezing 6282 com.kutir.app
