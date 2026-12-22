@@ -147,9 +147,8 @@ class PickActivity : Activity() {
             setPadding(0, dp(4), 0, 0)
         })
         head.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-        head.addView(iconButton(R.drawable.ic_copy, muted, "Copy link") { copy(uri) }, LinearLayout.LayoutParams(dp(42), dp(42)))
-        head.addView(iconButton(R.drawable.ic_share, muted, "Share link") { share(uri) }, LinearLayout.LayoutParams(dp(42), dp(42)))
-        head.addView(iconButton(R.drawable.ic_settings, muted, "LinkPilot settings") { openSettings() }, LinearLayout.LayoutParams(dp(42), dp(42)))
+        head.addView(iconButton(R.drawable.ic_copy, muted, "Copy link") { copy(uri) }, LinearLayout.LayoutParams(dp(44), dp(44)))
+        head.addView(iconButton(R.drawable.ic_share, muted, "Share link") { share(uri) }, LinearLayout.LayoutParams(dp(44), dp(44)))
         sheet.addView(head)
 
         val label = LinearLayout(this).apply {
@@ -203,7 +202,7 @@ class PickActivity : Activity() {
         }
         val icon = ImageView(this)
         iconViews.add(icon)
-        r.addView(icon, LinearLayout.LayoutParams(dp(42), dp(42)))
+        r.addView(icon, LinearLayout.LayoutParams(dp(44), dp(44)))
         val t = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, 0, 0) }
         t.addView(text(16f, if (last) col(R.color.on_accent_container) else onSurface, true).apply {
             text = b.label; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
@@ -267,11 +266,6 @@ class PickActivity : Activity() {
         sheet.visibility = View.VISIBLE
         scrim.alpha = 1f
         loadIcons(browsers)
-    }
-
-    private fun openSettings() {
-        startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        finishNow()
     }
 
     private fun open(b: Browser, private: Boolean = false) {

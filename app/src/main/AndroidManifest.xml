@@ -37,6 +37,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
         <!-- The picker. Being a browser (VIEW http/https) lets LinkPilot be the default browser.
              Its own task: the app the link came from stays visible behind the sheet. -->
         <activity
