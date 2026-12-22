@@ -118,7 +118,7 @@ class MainActivity : Activity() {
         }, LinearLayout.LayoutParams(dp(44), dp(44)))
         val t = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, 0, 0) }
         t.addView(text(17f, col(R.color.on_surface), true).apply {
-            text = if (ok) "Ready" else "Not the default browser yet"
+            text = if (ok) "Ready" else "Not set up yet"
         })
         t.addView(text(14f, col(R.color.muted)).apply {
             text = if (ok) "Links from other apps now ask which browser to use."
