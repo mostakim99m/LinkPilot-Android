@@ -12,7 +12,8 @@ Choose the browser every time you open a link — the ones you used recently com
 - Tracking parameters (`utm_*`, `fbclid`, `gclid`...) are removed before the link opens.
 - Hold a browser for more: **Always use for this site**, **Open in private tab** (Firefox and Firefox-based browsers), **Hide**.
 - Optional **Always open in one browser** (off by default) — links skip the sheet; site rules still apply.
-- Copy, share or open settings straight from the sheet; also works from the share menu ("Open link with…").
+- Copy or share the link straight from the sheet; also works from the share menu ("Open link with…").
+- Options and site rules live under the ⚙ icon on the main screen.
 - Follows your wallpaper colours (Android 12+) and light/dark theme.
 - No libraries, no internet permission — tiny and instant.
 
