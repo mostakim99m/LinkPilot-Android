@@ -62,12 +62,25 @@ abstract class Page : Activity() {
         setContentView(scroll)
     }
 
-    protected fun footer() {
+    /** [about]: also the app's name and version (on the Settings page). */
+    protected fun footer(about: Boolean = false) {
         page.addView(View(this), LinearLayout.LayoutParams(1, 0, 1f))
+        if (about) {
+            page.addView(text(15f, col(R.color.on_surface), true).apply {
+                text = getString(R.string.app_name)
+                gravity = Gravity.CENTER
+                setPadding(0, dp(32), 0, 0)
+            }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            page.addView(text(13f, col(R.color.muted)).apply {
+                text = "Version " + packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
+                gravity = Gravity.CENTER
+                setPadding(0, dp(4), 0, 0)
+            }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        }
         page.addView(text(13f, col(R.color.muted)).apply {
             text = "Developed by Mostakim Alam"
             gravity = Gravity.CENTER
-            setPadding(0, dp(28), 0, 0)
+            setPadding(0, if (about) dp(2) else dp(28), 0, 0)
         }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
     }
 
