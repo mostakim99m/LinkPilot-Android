@@ -49,7 +49,7 @@ class MainActivity : Page() {
         browserBox = card().apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
         page.addView(browserBox, cardParams())
 
-        footer()
+        firstRunAbout()
     }
 
     override fun refresh() {

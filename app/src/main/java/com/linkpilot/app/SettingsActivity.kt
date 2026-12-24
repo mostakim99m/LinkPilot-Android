@@ -71,7 +71,7 @@ class SettingsActivity : Page() {
             }
         }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { gravity = Gravity.START })
 
-        footer(about = true)
+        footer()
     }
 
     override fun refresh() {

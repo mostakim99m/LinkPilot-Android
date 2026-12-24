@@ -62,26 +62,52 @@ abstract class Page : Activity() {
         setContentView(scroll)
     }
 
-    /** [about]: also the app's name and version (on the Settings page). */
-    protected fun footer(about: Boolean = false) {
+    /** The Settings page's last lines: the app's name and version, and who made it. */
+    protected fun footer() {
         page.addView(View(this), LinearLayout.LayoutParams(1, 0, 1f))
-        if (about) {
-            page.addView(text(15f, col(R.color.on_surface), true).apply {
-                text = getString(R.string.app_name)
-                gravity = Gravity.CENTER
-                setPadding(0, dp(32), 0, 0)
-            }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-            page.addView(text(13f, col(R.color.muted)).apply {
-                text = "Version " + packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
-                gravity = Gravity.CENTER
-                setPadding(0, dp(4), 0, 0)
-            }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-        }
+        page.addView(text(15f, col(R.color.on_surface), true).apply {
+            text = getString(R.string.app_name) + " " + packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
+            gravity = Gravity.CENTER
+            setPadding(0, dp(32), 0, 0)
+        }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         page.addView(text(13f, col(R.color.muted)).apply {
             text = "Developed by Mostakim Alam"
             gravity = Gravity.CENTER
-            setPadding(0, if (about) dp(2) else dp(28), 0, 0)
+            setPadding(0, dp(2), 0, 0)
         }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+    }
+
+    /** Shown once, the first time the app opens: what it is, its version and who made it. */
+    protected fun firstRunAbout() {
+        val prefs = getSharedPreferences("about", MODE_PRIVATE)
+        if (prefs.getBoolean("shown", false)) return
+        val dialog = android.app.Dialog(this)
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            background = Ui.round(col(R.color.surface), dpf(28f))
+            setPadding(dp(28), dp(28), dp(28), dp(22))
+        }
+        box.addView(ImageView(this).apply { setImageDrawable(packageManager.getApplicationIcon(packageName)) },
+            LinearLayout.LayoutParams(dp(72), dp(72)))
+        box.addView(text(24f, col(R.color.on_surface), true).apply { text = getString(R.string.app_name); gravity = Gravity.CENTER },
+            LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = dp(14) })
+        box.addView(text(14f, col(R.color.muted)).apply {
+            text = "Version " + packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(); gravity = Gravity.CENTER
+        }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = dp(2) })
+        box.addView(text(15f, col(R.color.on_surface)).apply {
+            text = "Choose which browser opens each link. The browsers you use most come first."
+            gravity = Gravity.CENTER
+        }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(16) })
+        box.addView(text(13f, col(R.color.muted)).apply { text = "Developed by Mostakim Alam"; gravity = Gravity.CENTER },
+            LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = dp(16) })
+        box.addView(pill("Get started", col(R.color.accent), col(R.color.on_accent)) { dialog.dismiss() },
+            LinearLayout.LayoutParams(MATCH_PARENT, dp(48)).apply { topMargin = dp(20) })
+        dialog.setContentView(box)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.86f).toInt().coerceAtMost(dp(380)), WRAP_CONTENT)
+        dialog.setOnDismissListener { prefs.edit().putBoolean("shown", true).apply() }
+        dialog.show()
     }
 
     override fun onResume() {
